@@ -1,0 +1,79 @@
+name: Skill-ZIP aktualisieren
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - SKILL.md
+      - scripts/suche.py
+      - .github/workflows/update-skill-zip.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-skill-zip-main
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: ZIP erstellen, prüfen und bei Änderungen veröffentlichen
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3; do
+            # Bei parallelen Pushes immer aus dem neuen Stand von main bauen.
+            if [ "$attempt" -gt 1 ]; then
+              git fetch --depth=1 origin main
+              git switch --detach FETCH_HEAD
+            fi
+
+            python3 -I - <<'PY'
+          import subprocess
+          from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+          archive = "meta-preisvergleich.zip"
+          files = {}
+          for path in ("SKILL.md", "scripts/suche.py"):
+              data = subprocess.check_output(["git", "show", f"HEAD:{path}"])
+              if not data:
+                  raise ValueError(f"{path} ist leer")
+              files[f"meta-preisvergleich/{path}"] = data
+
+          with ZipFile(archive, "w") as package:
+              for name, data in files.items():
+                  # Feste Zeitstempel und Dateirechte für reproduzierbare ZIPs.
+                  entry = ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+                  entry.external_attr = 0o100644 << 16
+                  package.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+          with ZipFile(archive) as package:
+              if package.namelist() != list(files) or any(
+                  package.read(name) != data for name, data in files.items()
+              ):
+                  raise ValueError("ZIP-Inhalt stimmt nicht mit den Quelldateien überein")
+          PY
+
+            git add -- meta-preisvergleich.zip
+            if git diff --cached --quiet -- meta-preisvergleich.zip; then
+              echo "Die Skill-ZIP ist bereits aktuell."
+              exit 0
+            fi
+            git commit -m "Skill-ZIP aktualisieren" -- meta-preisvergleich.zip
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          echo "::error::Die Skill-ZIP konnte nicht auf main veröffentlicht werden."
+          exit 1
