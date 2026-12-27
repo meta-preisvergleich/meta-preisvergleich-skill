@@ -2,6 +2,8 @@
 
 Mit dem Skill `meta-preisvergleich` können KI-Assistenten Produkte auf dem deutschen Markt suchen und Angebote mehrerer Preisvergleichsportale und Marktplätze vergleichen. Die Daten stammen aus der API von [Meta-Preisvergleich](https://meta-preisvergleich.de/).
 
+**[meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunterladen** – Für Claude und ChatGPT kannst du die ZIP-Datei direkt hochladen. Lass sie dafür unverändert und gepackt.
+
 [Zur Installation für dein KI-System](#installation-aus-github) · [Installation testen](#installation-testen)
 
 ## Beispielanfragen
@@ -28,8 +30,8 @@ Wähle die Oberfläche, in der du den Skill verwenden möchtest. Für **aktuelle
 
 | System | Installationsweg |
 | --- | --- |
-| [Claude](#claude) | Skill-Ordner als ZIP hochladen |
-| [ChatGPT](#chatgpt) | Im Chat aus dem Repository übernehmen oder als Datei hochladen |
+| [Claude](#claude) | Fertige ZIP-Datei hochladen |
+| [ChatGPT](#chatgpt) | Fertige ZIP-Datei hochladen oder im Chat aus GitHub übernehmen |
 | [Gemini](#gemini) | Ordner in Gemini-Apps importieren oder lokal mit Antigravity nutzen |
 | [Grok](#grok) | Lokal in Grok Build installieren oder den Ablauf mit Grok Bot speichern |
 | [Claude Code](#claude-code) | Repository in den persönlichen Skill-Ordner klonen |
@@ -38,25 +40,28 @@ Wähle die Oberfläche, in der du den Skill verwenden möchtest. Für **aktuelle
 
 ### Download für den manuellen Import
 
-1. [Aktuelle Version als ZIP herunterladen](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/archive/refs/heads/main.zip) und entpacken.
-2. Den Ordner, in dem [SKILL.md](SKILL.md) liegt, in `meta-preisvergleich` umbenennen. Die Datei [scripts/suche.py](scripts/suche.py) muss im Unterordner `scripts` bleiben. Die `README.md` ist für den Import optional.
+Lade [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunter. Die Datei enthält den Ordner `meta-preisvergleich` mit [SKILL.md](SKILL.md) und [scripts/suche.py](scripts/suche.py). GitHubs **Code → Download ZIP** enthält das gesamte Repository und eignet sich nicht für den direkten Skill-Upload.
 
 ### Claude
 
 1. Aktiviere in Claude die Codeausführung und Dateierstellung, sofern sie ausgeschaltet sind.
-2. Komprimiere den [vorbereiteten Ordner](#download-für-den-manuellen-import) **als Ganzes**. Wenn du das neue ZIP öffnest, muss darin `meta-preisvergleich/SKILL.md` liegen. Das ursprüngliche GitHub-ZIP hat einen anderen Ordnernamen.
-3. Öffne [Plugins](https://claude.ai/plugins) → **Hinzufügen** → **Plugin hochladen** und wähle das neue ZIP. In der älteren Oberfläche findest du den Upload unter **Anpassen → Skills → + → Skill erstellen → Skill hochladen**.
+2. Lade [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunter, falls du die Datei noch nicht gespeichert hast.
+3. Öffne [Plugins](https://claude.ai/plugins) → **Hinzufügen** → **Plugin hochladen** und wähle die ZIP-Datei direkt aus. In der älteren Oberfläche findest du den Upload unter **Anpassen → Skills → + → Skill erstellen → Skill hochladen**.
 4. Prüfe, ob der Skill aktiviert ist. Wenn deine Organisation den Netzwerkzugriff einschränkt, muss sie die Domain für Live-Abfragen zulassen.
 
 [Claude-Hilfe zum Upload](https://support.claude.com/de/articles/12512180-verwenden-sie-skills-in-claude) · [Aufbau des ZIP-Archivs](https://support.claude.com/de/articles/12512198-so-erstellen-sie-benutzerdefinierte-skills)
 
 ### ChatGPT
 
-Wenn **Plugins → Skills** in deinem Konto verfügbar ist und ChatGPT das Repository lesen kann, öffne **Hinzufügen → Im Chat erstellen** und sende diese Nachricht.
+1. Lade [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunter.
+2. Wenn dein Konto den Skill-Upload unterstützt, öffne **Plugins → Skills → Hinzufügen → Vom Computer hochladen** und wähle die ZIP-Datei direkt aus.
+3. Sieh nach der Prüfung durch ChatGPT unter **Installiert** nach, ob `meta-preisvergleich` erscheint.
+
+**Alternative mit GitHub-Zugriff** – Wähle **Hinzufügen → Im Chat erstellen** und sende diese Nachricht.
 
 > Installiere den Skill `meta-preisvergleich` aus https://github.com/meta-preisvergleich/meta-preisvergleich-skill als persönlichen Skill. Übernimm vom Branch `main` die Dateien `SKILL.md` und `scripts/suche.py` unverändert mit ihrer Ordnerstruktur. Falls du eine Datei nicht lesen kannst, bitte mich um den Upload.
 
-Prüfe den Vorschlag und bestätige die Installation. Ohne GitHub-Zugriff kannst du unter **Plugins → Skills → Hinzufügen → Vom Computer hochladen** den [vorbereiteten Skill](#download-für-den-manuellen-import) als ZIP mit beiden Dateien hochladen. Kontrolliere anschließend unter **Installiert**, ob `meta-preisvergleich` erscheint.
+Prüfe den Vorschlag und bestätige die Installation.
 
 Für **Codex auf deinem Rechner** gibt es auch die [Installation mit Git](#lokale-installation-mit-git). Sie gilt nur für lokale Sitzungen.
 
@@ -64,7 +69,7 @@ Für **Codex auf deinem Rechner** gibt es auch die [Installation mit Git](#lokal
 
 ### Gemini
 
-**Gemini-Apps** – Öffne **Skills → Erstellen → Hochladen** und wähle den [entpackten Ordner](#download-für-den-manuellen-import), in dem `SKILL.md` direkt liegt. Klicke auf **Öffnen → Hochladen**, prüfe die Vorschau und wähle **Erstellen**.
+**Gemini-Apps** – Entpacke [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip). Öffne **Skills → Erstellen → Hochladen** und wähle den Ordner `meta-preisvergleich`, in dem `SKILL.md` direkt liegt. Klicke auf **Öffnen → Hochladen**, prüfe die Vorschau und wähle **Erstellen**.
 
 **Einschränkung bei Live-Preisen** – Gemini-Apps blockieren externe API-Aufrufe aus Skill-Skripten. Du kannst die [Beispielabfrage](https://meta-preisvergleich.de/api/search.cgi?q=eisb%C3%A4r+m%C3%BCtze&t=30) im Browser öffnen, die Antwort als Textdatei speichern und sie zur Auswertung anhängen. Für eigene Suchbegriffe ersetze den Wert von `q` in der URL.
 
