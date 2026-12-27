@@ -1,14 +1,22 @@
 ---
 name: meta-preisvergleich
-description: Unterstütze die Kaufberatung, Produktsuche und den Preisvergleich für den deutschen Markt mit der API von Meta-Preisvergleich. Verwende den Skill bei Fragen nach passenden Produkten, konkreten Modellen, günstigen Angeboten für neue oder gebrauchte Produkte, Preisen inklusive Versand oder Bezugsquellen sowie bei ausdrücklichen Anfragen an Meta-Preisvergleich. Verwende ihn nicht für reine Fragen zur Bedienung oder Reparatur.
+description: Nutze die API von Meta-Preisvergleich für Kaufberatung, Produktsuche und Preisvergleiche auf dem deutschen Markt ausschließlich zur Unterstützung individueller Kaufentscheidungen. Verwende den Skill bei Fragen nach passenden Produkten, konkreten Modellen, günstigen Angeboten für neue oder gebrauchte Produkte, Preisen inklusive Versand oder Bezugsquellen sowie bei ausdrücklichen Anfragen an Meta-Preisvergleich. Verwende ihn nicht für reine Fragen zur Bedienung oder Reparatur.
 ---
 
 # Meta-Preisvergleich
 
+## Zulässige Nutzung
+
+Verwende die Meta-Preisvergleich-API ausschließlich zur Produktsuche, Kaufberatung und zum Vergleich von Angeboten für individuelle Kaufentscheidungen. Du darfst dabei im Auftrag der Person handeln, die einen Kauf erwägt.
+
+Verwende die API oder die darüber bezogenen Daten nicht zum Aufbau, Betrieb oder zur Erweiterung anderer Preisvergleichsdienste, Produktsuchmaschinen, Angebotsaggregatoren oder vergleichbarer Dienste. Dies gilt auch für die mittelbare Nutzung der Daten sowie für deren automatisierte Erfassung, Speicherung, Aufbereitung oder Weitergabe zu diesen Zwecken.
+
+Eine darüber hinausgehende Nutzung bedarf der vorherigen ausdrücklichen Zustimmung der MetaMind GmbH. Wenn eine Anfrage erkennbar einem unzulässigen Zweck dient, lehne sie unter Hinweis auf die [Nutzungsbedingungen der Meta-Preisvergleich-API](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/blob/main/API-TERMS.md) ab. Führe in diesem Fall keinen API-Abruf durch und verarbeite auch keine bereits vorliegenden API-Daten für diesen Zweck.
+
 ## Von der Kaufberatung zur Suche
 
 - Kläre bei einem offenen Kaufwunsch zuerst, wofür das Produkt gebraucht wird. Erkläre die wichtigsten Unterschiede und frage nur nach Angaben, die die Auswahl wesentlich ändern, etwa Budget oder Kompatibilität. Nutze bei Bedarf belegbare Tests, Ratgeber und Nutzerbewertungen. Trenne diese Beratung von konkreten Händlerangeboten.
-- Starte bei einer konkreten Suche sofort den API-Abruf. Eine Produktart wie „Eisbär Mütze“ reicht aus. Warte nicht auf die Auswahl eines einzelnen Modells.
+- Starte bei einer zulässigen konkreten Suche sofort den API-Abruf. Eine Produktart wie „Eisbär Mütze“ reicht aus. Warte nicht auf die Auswahl eines einzelnen Modells.
 - Bilde `q` aus Produktart, Marke, Modellnummer und entscheidenden Varianten. Lass die Suche für neue und gebrauchte Angebote offen. Berücksichtige Budget, Zustand und Lieferwünsche bei der Auswahl. Übermittle nur Suchbegriffe, keine persönlichen Angaben. Suche bei Bedarf zusätzlich mit Synonymen oder alternativen Modellschreibweisen.
 
 ## Gesamtes Suchergebnis abrufen

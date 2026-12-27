@@ -1,4 +1,17 @@
-"""Meta-Preisvergleich abrufen oder eine unveränderte API-Antwort einlesen."""
+"""Meta-Preisvergleich abrufen oder eine unveränderte API-Antwort einlesen.
+
+Die API darf ausschließlich zur Unterstützung individueller Kaufentscheidungen
+und zur Vorbereitung von Produktkäufen genutzt werden. Die Nutzung der API
+oder ihrer Daten für den Aufbau, Betrieb oder die Erweiterung anderer
+Preisvergleichsdienste, Produktsuchmaschinen, Angebotsaggregatoren oder
+vergleichbarer Dienste ist untersagt. Dies gilt auch für die mittelbare
+Nutzung und die automatisierte Datenverarbeitung zu diesen Zwecken.
+Jede darüber hinausgehende Nutzung erfordert die vorherige ausdrückliche
+Zustimmung der MetaMind GmbH.
+
+Nutzungsbedingungen der API
+https://github.com/meta-preisvergleich/meta-preisvergleich-skill/blob/main/API-TERMS.md
+"""
 import argparse
 import html
 import json
@@ -89,7 +102,9 @@ def search(query, wait):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--query", help="Suchbegriffe im Klartext")
     source.add_argument("--input", type=Path, help="Gespeicherte UTF-8-Antwort")

@@ -2,6 +2,8 @@
 
 Mit dem Skill `meta-preisvergleich` können KI-Assistenten Produkte auf dem deutschen Markt suchen und Angebote mehrerer Preisvergleichsportale und Marktplätze vergleichen. Die Daten stammen aus der API von [Meta-Preisvergleich](https://meta-preisvergleich.de/).
 
+**[Nutzungsbedingungen der API](API-TERMS.md)** – Die API darf ausschließlich zur Unterstützung individueller Kaufentscheidungen genutzt werden. Die Integration der Daten in andere Vergleichsdienste ist untersagt.
+
 **[meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunterladen** – Für Claude und ChatGPT kannst du die ZIP-Datei direkt hochladen. Lass sie dafür unverändert und gepackt.
 
 [Zur Installation für dein KI-System](#installation-aus-github) · [Installation testen](#installation-testen)
@@ -151,6 +153,18 @@ python3 scripts/suche.py --query "Eisbär Mütze" --output treffer.json
 ```
 
 Die JSON-Datei enthält die Angebote im Array `offers`. Eine [Beispielabfrage der API](https://meta-preisvergleich.de/api/search.cgi?q=eisb%C3%A4r+m%C3%BCtze&t=30) lässt sich auch direkt im Browser öffnen.
+
+## Nutzungsbedingungen der Meta-Preisvergleich-API
+
+Die Nutzung der Meta-Preisvergleich-API ist ausschließlich zur Unterstützung individueller Kaufentscheidungen und zur Vorbereitung des Kaufs von Produkten gestattet. Dies umfasst insbesondere die Produktsuche, Kaufberatung und den Vergleich von Angeboten durch Nutzer oder durch KI-Assistenten und KI-Agenten in deren Auftrag.
+
+Die Nutzung der API oder der darüber bezogenen Daten zum Aufbau, Betrieb oder zur Erweiterung anderer Preisvergleichsdienste, Produktsuchmaschinen, Angebotsaggregatoren oder vergleichbarer Dienste ist untersagt.
+
+Dies gilt auch für die mittelbare Nutzung der Daten sowie für deren automatisierte Erfassung, Speicherung, Aufbereitung oder Weitergabe zu diesen Zwecken.
+
+Eine darüber hinausgehende Nutzung bedarf der vorherigen ausdrücklichen Zustimmung der MetaMind GmbH.
+
+[Die Nutzungsbedingungen als eigenes Dokument lesen](API-TERMS.md)
 
 ## Datenschutz und Finanzierung
 
