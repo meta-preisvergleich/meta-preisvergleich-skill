@@ -6,6 +6,8 @@ on:
     paths:
       - SKILL.md
       - scripts/suche.py
+      - assets/icon.png
+      - agents/openai.yaml
       - .github/workflows/update-skill-zip.yml
   workflow_dispatch:
 
@@ -45,7 +47,7 @@ jobs:
 
           archive = "meta-preisvergleich.zip"
           files = {}
-          for path in ("SKILL.md", "scripts/suche.py"):
+          for path in ("SKILL.md", "scripts/suche.py", "assets/icon.png", "agents/openai.yaml"):
               data = subprocess.check_output(["git", "show", f"HEAD:{path}"])
               if not data:
                   raise ValueError(f"{path} ist leer")

@@ -1,3 +1,5 @@
+<img src="assets/icon.png" width="80" height="80" align="right" alt="Logo von Meta-Preisvergleich">
+
 # Meta-Preisvergleich
 
 Mit dem Skill `meta-preisvergleich` können KI-Assistenten Produkte auf dem deutschen Markt suchen und Angebote mehrerer Preisvergleichsportale und Marktplätze vergleichen. Die Daten stammen aus der API von [Meta-Preisvergleich](https://meta-preisvergleich.de/).
@@ -42,7 +44,9 @@ Wähle die Oberfläche, in der du den Skill verwenden möchtest. Für **aktuelle
 
 ### Download für den manuellen Import
 
-Lade [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunter. Die Datei enthält den Ordner `meta-preisvergleich` mit [SKILL.md](SKILL.md) und [scripts/suche.py](scripts/suche.py). GitHubs **Code → Download ZIP** enthält das gesamte Repository und eignet sich nicht für den direkten Skill-Upload.
+Lade [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preisvergleich-skill/raw/refs/heads/main/meta-preisvergleich.zip) herunter. Das ZIP enthält im Ordner `meta-preisvergleich` die [Skill-Anleitung](SKILL.md), das [Suchskript](scripts/suche.py), das [Logo](assets/icon.png) und die [OpenAI-Konfiguration](agents/openai.yaml). Ob das Logo in der Skill-Auswahl erscheint, hängt von der jeweiligen Anwendung ab.
+
+GitHubs **Code → Download ZIP** enthält das gesamte Repository und eignet sich nicht für den direkten Skill-Upload.
 
 ### Claude
 
@@ -61,7 +65,7 @@ Lade [meta-preisvergleich.zip](https://github.com/meta-preisvergleich/meta-preis
 
 **Alternative mit GitHub-Zugriff** – Wähle **Hinzufügen → Im Chat erstellen** und sende diese Nachricht.
 
-> Installiere den Skill `meta-preisvergleich` aus https://github.com/meta-preisvergleich/meta-preisvergleich-skill als persönlichen Skill. Übernimm vom Branch `main` die Dateien `SKILL.md` und `scripts/suche.py` unverändert mit ihrer Ordnerstruktur. Falls du eine Datei nicht lesen kannst, bitte mich um den Upload.
+> Installiere den Skill `meta-preisvergleich` aus https://github.com/meta-preisvergleich/meta-preisvergleich-skill als persönlichen Skill. Übernimm vom Branch `main` die vier Dateien `SKILL.md`, `scripts/suche.py`, `assets/icon.png` und `agents/openai.yaml` unverändert mit ihrer Ordnerstruktur. Falls du eine Datei nicht lesen kannst, bitte mich um den Upload.
 
 Prüfe den Vorschlag und bestätige die Installation.
 
