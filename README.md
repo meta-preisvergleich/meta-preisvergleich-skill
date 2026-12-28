@@ -1,6 +1,4 @@
-<img src="assets/icon.png" width="80" height="80" align="left" alt="Logo von Meta-Preisvergleich">
-
-# Meta-Preisvergleich
+# <img src="assets/icon.png" width="80" height="80" align="middle" alt=""> Meta-Preisvergleich
 
 Mit dem Skill `meta-preisvergleich` können KI-Assistenten Produkte auf dem deutschen Markt suchen und Angebote mehrerer Preisvergleichsportale und Marktplätze vergleichen. Die Daten stammen aus der API von [Meta-Preisvergleich](https://meta-preisvergleich.de/).
 
