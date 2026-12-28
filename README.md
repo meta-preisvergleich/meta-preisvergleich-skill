@@ -1,4 +1,4 @@
-<img src="assets/icon.png" width="80" height="80" align="right" alt="Logo von Meta-Preisvergleich">
+<img src="assets/icon.png" width="80" height="80" align="left" alt="Logo von Meta-Preisvergleich">
 
 # Meta-Preisvergleich
 
