@@ -173,3 +173,5 @@ Eine darüber hinausgehende Nutzung bedarf der vorherigen ausdrücklichen Zustim
 Der Skill übermittelt für die Produktsuche nur die Suchbegriffe an Meta-Preisvergleich. Persönliche Angaben gehören nicht in die Suchanfrage.
 
 Durch Käufe über Links zu Händlern kann der Meta-Preisvergleich eine Provision erhalten, u.a. durch das eBay Partner Network und das AmazonPartnerNet
+
+[Impressum](https://meta-preisvergleich.de/impressum.cgi)
